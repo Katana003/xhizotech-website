@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xhizo Tech Industries — Code. Build. Deliver.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5C00;
+    --yellow: #FFD600;
+    --navy: #071630;
+    --navy-mid: #0a1e3d;
+    --navy-light: #0e2850;
+    --blue-accent: #1a4a9e;
+    --white: #F5F7FA;
+    --grey: #8899aa;
+    --border: rgba(255,92,0,0.18);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: auto; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(255,92,0,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.25s, height 0.25s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4vw;
+    background: rgba(7,22,48,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,92,0,0.1);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 600;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: #fff;
+    padding: 0.55rem 1.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #ff7a2a; transform: translateY(-1px); }
+  .nav-menu-btn { display: none; background: none; border: none; cursor: none; flex-direction: column; gap: 5px; }
+  .nav-menu-btn span { width: 24px; height: 2px; background: var(--white); display: block; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    padding: 8rem 4vw 5rem;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,92,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,92,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,92,0,0.12) 0%, transparent 70%);
+    top: -150px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,74,158,0.2) 0%, transparent 70%);
+    bottom: -100px; left: -50px;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 750px; }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--orange);
+  }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.3em;
+  }
+  .hero-h1 .line-orange { color: var(--orange); }
+  .hero-h1 .line-outline {
+    -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 600; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--orange);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(255,92,0,0.3);
+  }
+  .btn-primary:hover { background: #ff7a2a; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,92,0,0.45); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute;
+    right: 4vw; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 2.5rem;
+    z-index: 2;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 0.2rem;
+  }
+  .stat-divider {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, transparent, rgba(255,92,0,0.4), transparent);
+    margin-left: auto;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 4vw;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--grey);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--grey);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    left: -100%; top: 0;
+    width: 100%; height: 100%;
+    background: var(--orange);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; z-index: 1; }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before { content: '//'; opacity: 0.5; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--orange); font-style: normal; }
+  .pad { padding: 7rem 4vw; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--navy-mid); }
+  .services-intro {
+    max-width: 600px;
+    margin-bottom: 4rem;
+  }
+  .services-intro p {
+    font-size: 1rem;
+    color: var(--grey);
+    line-height: 1.8;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(255,92,0,0.08);
+    border: 1px solid rgba(255,92,0,0.08);
+  }
+  .service-card {
+    background: var(--navy-mid);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: rgba(255,92,0,0.05); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,92,0,0.4);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+  }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: grayscale(0.3);
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+    color: var(--white);
+  }
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--grey);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .service-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--orange);
+    letter-spacing: 0.05em;
+  }
+  .service-delivery {
+    font-size: 0.72rem;
+    color: var(--grey);
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .why-visual {
+    position: relative;
+    height: 500px;
+  }
+  .why-code-block {
+    position: absolute;
+    background: #030d1f;
+    border: 1px solid rgba(255,92,0,0.15);
+    border-radius: 4px;
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #7ec8e3;
+    line-height: 1.8;
+    width: 340px;
+  }
+  .why-code-block.top { top: 0; left: 0; animation: floatA 6s ease-in-out infinite; }
+  .why-code-block.bottom { bottom: 0; right: 0; animation: floatB 6s ease-in-out infinite 1.5s; }
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+  }
+  .code-kw { color: var(--orange); }
+  .code-fn { color: #FFD600; }
+  .code-str { color: #7ec8e3; }
+  .code-cmt { color: rgba(255,255,255,0.25); font-style: italic; }
+  .why-badge {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    background: var(--navy);
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  .why-features { display: flex; flex-direction: column; gap: 1.8rem; margin-top: 2.5rem; }
+  .why-feature {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .why-feature-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    border: 1px solid rgba(255,92,0,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    background: rgba(255,92,0,0.06);
+  }
+  .why-feature-text h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+    color: var(--white);
+  }
+  .why-feature-text p {
+    font-size: 0.8rem;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--navy-mid); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem; left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--orange), transparent);
+  }
+  .process-step { padding: 0 1.5rem; text-align: center; position: relative; }
+  .step-dot {
+    width: 48px; height: 48px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    background: var(--navy-mid);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--orange);
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s;
+  }
+  .process-step:hover .step-dot { background: var(--orange); color: var(--white); }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+  }
+  .step-desc { font-size: 0.8rem; color: var(--grey); line-height: 1.6; }
+
+  /* ─── SECURITY EDGE ─── */
+  #security {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,92,0,0.1);
+    border-bottom: 1px solid rgba(255,92,0,0.1);
+  }
+  .security-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .security-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .security-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(255,92,0,0.1);
+    background: rgba(255,92,0,0.03);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .security-item:hover {
+    border-color: rgba(255,92,0,0.35);
+    background: rgba(255,92,0,0.07);
+  }
+  .security-item-icon { font-size: 1.2rem; min-width: 1.5rem; text-align: center; }
+  .security-item-text { font-size: 0.85rem; color: var(--grey); }
+  .security-item-text strong { color: var(--white); font-weight: 600; }
+  .security-badge-area {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 1.5rem;
+  }
+  .katatech-badge {
+    border: 2px solid rgba(255,92,0,0.4);
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    background: rgba(7,22,48,0.9);
+  }
+  .katatech-badge::before {
+    content: 'POWERED BY';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.4em;
+    color: var(--grey);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+  .katatech-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+  }
+  .katatech-sub {
+    font-size: 0.72rem;
+    color: var(--grey);
+    letter-spacing: 0.15em;
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+  .threat-counter {
+    background: rgba(255,92,0,0.05);
+    border: 1px solid rgba(255,92,0,0.2);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  .threat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--orange);
+    display: block;
+    line-height: 1;
+  }
+  .threat-label { font-size: 0.72rem; color: var(--grey); letter-spacing: 0.1em; margin-top: 0.3rem; text-transform: uppercase; }
+
+  /* ─── PRICING ─── */
+  #pricing { background: var(--navy-mid); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .pricing-card {
+    border: 1px solid rgba(255,92,0,0.12);
+    background: rgba(7,22,48,0.6);
+    padding: 2.5rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: none;
+  }
+  .pricing-card:hover {
+    border-color: rgba(255,92,0,0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .pricing-card.featured {
+    border-color: var(--orange);
+    background: rgba(255,92,0,0.06);
+  }
+  .featured-tag {
+    position: absolute;
+    top: -1px; right: 1.5rem;
+    background: var(--orange);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .pricing-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .pricing-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .pricing-amount span { font-size: 1rem; color: var(--grey); font-family: 'Syne', sans-serif; }
+  .pricing-delivery {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--grey);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+  .pricing-features li {
+    font-size: 0.82rem;
+    color: var(--grey);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .pricing-features li::before {
+    content: '→';
+    color: var(--orange);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  .pricing-btn {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .pricing-btn-outline {
+    border: 1px solid rgba(255,92,0,0.4);
+    color: var(--orange);
+  }
+  .pricing-btn-outline:hover { background: var(--orange); color: #fff; }
+  .pricing-btn-filled {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255,92,0,0.25);
+  }
+  .pricing-btn-filled:hover { background: #ff7a2a; }
+  .pricing-includes {
+    margin-top: 3rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 2rem;
+    background: rgba(255,255,255,0.02);
+  }
+  .pricing-includes h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--grey);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .includes-list {
+    display: flex; flex-wrap: wrap; gap: 0.8rem;
+    list-style: none;
+  }
+  .includes-list li {
+    font-size: 0.78rem;
+    color: var(--grey);
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.03);
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .includes-list li::before { content: '✓'; color: var(--orange); font-size: 0.65rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--navy); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .contact-info p {
+    font-size: 0.88rem;
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .contact-detail-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    border: 1px solid rgba(255,92,0,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    background: rgba(255,92,0,0.04);
+  }
+  .contact-detail-text { font-size: 0.83rem; }
+  .contact-detail-text a { color: var(--grey); text-decoration: none; transition: color 0.2s; }
+  .contact-detail-text a:hover { color: var(--orange); }
+  .contact-detail-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,92,0,0.5);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .wa-btn {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: #25D366;
+    color: #fff;
+    padding: 0.9rem 1.6rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-top: 1.8rem;
+    transition: background 0.2s, transform 0.2s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .wa-btn:hover { background: #1da851; transform: translateY(-2px); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(255,92,0,0.5);
+    background: rgba(255,92,0,0.04);
+  }
+  .form-select { cursor: none; }
+  option { background: var(--navy-mid); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+    background: var(--orange);
+    color: #fff;
+    padding: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,92,0,0.25);
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: #ff7a2a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,92,0,0.4); }
+  .form-success {
+    display: none;
+    background: rgba(37,211,102,0.08);
+    border: 1px solid rgba(37,211,102,0.3);
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #25D366;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #040e1e;
+    padding: 3rem 4vw 2rem;
+    border-top: 1px solid rgba(255,92,0,0.1);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 2rem;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+  }
+  .footer-brand span { color: var(--orange); }
+  .footer-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--grey);
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+  .footer-tagline span {
+    color: var(--yellow);
+    margin: 0 0.3rem;
+  }
+  .footer-nav { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-nav a {
+    font-size: 0.75rem;
+    color: var(--grey);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover { color: var(--orange); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .footer-location {
+    font-size: 0.72rem;
+    color: var(--grey);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    overflow: hidden;
+    background: var(--orange);
+    padding: 0.65rem 0;
+  }
+  .ticker {
+    display: flex;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    color: #fff;
+    padding: 0 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .ticker-item::after { content: '✦'; color: rgba(255,255,255,0.4); }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── FADE IN ─── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 5vw; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-menu-btn { display: flex; }
+    .hero-stats { display: none; }
+    .why-layout, .security-layout, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .why-visual { height: 280px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; align-items: flex-start; }
+    .pad { padding: 4rem 5vw; }
+  }
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">XHIZO<span>TECH</span></div>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="scrollTo('services')">Services</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('why')">Why Us</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('pricing')">Pricing</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('security')">Security</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('contact')">Contact</a></li>
+  </ul>
+  <a href="javascript:void(0)" onclick="scrollTo('contact')" class="nav-cta">Get a Quote</a>
+  <button class="nav-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:65px;">
+  <div class="ticker" id="ticker">
+    <div class="ticker-item">MOBILE-FIRST WEBSITES</div>
+    <div class="ticker-item">MPESA INTEGRATION</div>
+    <div class="ticker-item">BUSINESS MANAGEMENT SYSTEMS</div>
+    <div class="ticker-item">E-COMMERCE STORES</div>
+    <div class="ticker-item">SECURE WEB DEVELOPMENT</div>
+    <div class="ticker-item">MOMBASA · KENYA · EAST AFRICA</div>
+    <div class="ticker-item">CODE. BUILD. DELIVER.</div>
+    <div class="ticker-item">MOBILE-FIRST WEBSITES</div>
+    <div class="ticker-item">MPESA INTEGRATION</div>
+    <div class="ticker-item">BUSINESS MANAGEMENT SYSTEMS</div>
+    <div class="ticker-item">E-COMMERCE STORES</div>
+    <div class="ticker-item">SECURE WEB DEVELOPMENT</div>
+    <div class="ticker-item">MOMBASA · KENYA · EAST AFRICA</div>
+    <div class="ticker-item">CODE. BUILD. DELIVER.</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Mombasa, Kenya — Est. 2026</div>
+    <h1 class="hero-h1">
+      <span class="line-orange">CODE.</span><br>
+      <span>BUILD.</span><br>
+      <span class="line-outline">DELIVER.</span>
+    </h1>
+    <p class="hero-sub">
+      We build <strong>websites, e-commerce stores & business systems</strong> for East African businesses — fast, secure, and built to work while you sleep.
+    </p>
+    <div class="hero-actions">
+      <a href="javascript:void(0)" onclick="scrollTo('contact')" class="btn-primary">
+        <span>Start Your Project</span>
+        <span>→</span>
+      </a>
+      <a href="javascript:void(0)" onclick="scrollTo('services')" class="btn-secondary">
+        <span>View Services</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">48H</div>
+      <div class="stat-label">Response Time</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Day Delivery</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">You Own It</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="pad">
+  <div class="section-tag">What We Build</div>
+  <div class="section-title">DIGITAL SOLUTIONS <em>THAT WORK</em></div>
+  <div class="services-intro">
+    <p>Every system we build is designed with one goal: to make your business run better — even when you are not in the room. From Mombasa to all of East Africa.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-number">01 / 04</div>
+      <span class="service-icon">🌐</span>
+      <div class="service-name">Professional Websites</div>
+      <p class="service-desc">Mobile-first, fast-loading sites for salons, restaurants, schools, clinics, NGOs, churches & shops. M-Pesa ready from day one.</p>
+      <div class="service-price">From KSh 25,000</div>
+      <div class="service-delivery">⚡ 5–7 working days delivery</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.1s">
+      <div class="service-number">02 / 04</div>
+      <span class="service-icon">🛒</span>
+      <div class="service-name">E-Commerce Stores</div>
+      <p class="service-desc">Sell online with M-Pesa, card & Airtel Money. Full product catalogue, checkout, order management & admin panel.</p>
+      <div class="service-price">From KSh 80,000</div>
+      <div class="service-delivery">⚡ 2–3 weeks delivery</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.2s">
+      <div class="service-number">03 / 04</div>
+      <span class="service-icon">⚙️</span>
+      <div class="service-name">Business Systems</div>
+      <p class="service-desc">Custom inventory, sales, delivery & profit tracking — built for YOUR business, not a generic app. Real-time dashboards included.</p>
+      <div class="service-price">From KSh 80,000</div>
+      <div class="service-delivery">⚡ 4–8 weeks depending on scope</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.3s">
+      <div class="service-number">04 / 04</div>
+      <span class="service-icon">🔐</span>
+      <div class="service-name">Secure Website Package</div>
+      <p class="service-desc">Website + security audit + SSL hardening + monthly vulnerability scans. Built with KataTech KE cybersecurity thinking.</p>
+      <div class="service-price">From KSh 70,000</div>
+      <div class="service-delivery">⚡ Full security stack included</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="pad">
+  <div class="why-layout">
+    <div>
+      <div class="section-tag">Why Xhizo Tech</div>
+      <div class="section-title">BUILT FOR <em>EAST AFRICA</em></div>
+      <p style="color:var(--grey);font-size:0.9rem;line-height:1.8;margin-bottom:1rem;">
+        85% of Kenyans browse on their phone. Every system we build is optimised for the realities of East Africa — slow networks, mobile payments, and local business needs.
+      </p>
+      <div class="why-features">
+        <div class="why-feature fade-in">
+          <div class="why-feature-icon">📱</div>
+          <div class="why-feature-text">
+            <h4>Mobile-First by Default</h4>
+            <p>Designed for phones first. Fast even on 3G. WhatsApp chat built in from day one.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-in" style="transition-delay:0.1s">
+          <div class="why-feature-icon">🔒</div>
+          <div class="why-feature-text">
+            <h4>Security-First Development</h4>
+            <p>Backed by KataTech KE cybersecurity expertise — the only local developer who builds in protection from the start.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-in" style="transition-delay:0.2s">
+          <div class="why-feature-icon">⚡</div>
+          <div class="why-feature-text">
+            <h4>Fast Delivery. No Surprises.</h4>
+            <p>Starter sites live in 5–7 days. Transparent pricing. No hidden fees. You own your website 100%.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-in" style="transition-delay:0.3s">
+          <div class="why-feature-icon">💬</div>
+          <div class="why-feature-text">
+            <h4>2-Hour Response Guarantee</h4>
+            <p>Real humans, real replies. We answer every enquiry within 2 hours during business hours — guaranteed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-code-block top">
+        <span class="code-cmt">// Xhizo Tech — inventory system</span><br>
+        <span class="code-kw">function</span> <span class="code-fn">trackStock</span>(item, qty) {<br>
+        &nbsp;&nbsp;<span class="code-kw">const</span> updated = deductFromWarehouse(item, qty);<br>
+        &nbsp;&nbsp;<span class="code-fn">logTimestamp</span>(item, updated);<br>
+        &nbsp;&nbsp;<span class="code-kw">return</span> <span class="code-str">"auto-synced ✓"</span>;<br>
+        }
+      </div>
+      <div class="why-badge">CODE<br>BUILD<br>DELIVER</div>
+      <div class="why-code-block bottom">
+        <span class="code-cmt">// M-Pesa integration ready</span><br>
+        <span class="code-kw">const</span> payment = <span class="code-kw">await</span> <span class="code-fn">mpesa</span>.stk({<br>
+        &nbsp;&nbsp;phone: <span class="code-str">"0712345678"</span>,<br>
+        &nbsp;&nbsp;amount: <span class="code-str">25000</span>,<br>
+        &nbsp;&nbsp;ref: <span class="code-str">"XHIZO-001"</span><br>
+        });
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="pad">
+  <div style="text-align:center;max-width:600px;margin:0 auto 0;">
+    <div class="section-tag" style="justify-content:center;">How It Works</div>
+    <div class="section-title">FROM BRIEF <em>TO LIVE</em></div>
+  </div>
+  <div class="process-steps">
+    <div class="process-step fade-in">
+      <div class="step-dot">01</div>
+      <div class="step-title">Discovery</div>
+      <p class="step-desc">Tell us your business and goals. We listen, ask the right questions, and understand what you need.</p>
+    </div>
+    <div class="process-step fade-in" style="transition-delay:0.1s">
+      <div class="step-dot">02</div>
+      <div class="step-title">Quote</div>
+      <p class="step-desc">We send a clear, itemised quote within 24 hours. No surprises. No hidden fees. Ever.</p>
+    </div>
+    <div class="process-step fade-in" style="transition-delay:0.2s">
+      <div class="step-dot">03</div>
+      <div class="step-title">Build</div>
+      <p class="step-desc">We design, develop and test your system. You get progress updates and a review before launch.</p>
+    </div>
+    <div class="process-step fade-in" style="transition-delay:0.3s">
+      <div class="step-dot">04</div>
+      <div class="step-title">Deliver</div>
+      <p class="step-desc">Go live. You own everything. 30 days of post-launch support included in every package.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security" class="pad">
+  <div class="security-layout">
+    <div>
+      <div class="section-tag">Security Edge</div>
+      <div class="section-title">WEBSITES THAT <em>LOCK THE DOOR</em></div>
+      <p style="color:var(--grey);font-size:0.88rem;line-height:1.8;margin-bottom:1.5rem;">
+        Most developers build websites. We build websites — then lock the door. Over 840 million cyber threats were detected in Kenya in a single quarter of 2024. Small businesses are easy targets. Not ours.
+      </p>
+      <div class="security-list">
+        <div class="security-item">
+          <div class="security-item-icon">🔒</div>
+          <div class="security-item-text"><strong>SSL Certificate</strong> — Encrypted connection, always active</div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">🛡️</div>
+          <div class="security-item-text"><strong>Firewall Configuration</strong> — Blocks suspicious traffic at the door</div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">💾</div>
+          <div class="security-item-text"><strong>Daily Automated Backups</strong> — Your site is never truly lost</div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">🔄</div>
+          <div class="security-item-text"><strong>Regular Software Updates</strong> — No outdated vulnerabilities</div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">📊</div>
+          <div class="security-item-text"><strong>Monthly Vulnerability Scans</strong> — Available in Secure Package</div>
+        </div>
+      </div>
+    </div>
+    <div class="security-badge-area fade-in">
+      <div class="katatech-badge">
+        <div class="katatech-name">KATATECH KE</div>
+        <div class="katatech-sub">East Africa's Cybersecurity Awareness Brand</div>
+        <p style="font-size:0.78rem;color:var(--grey);line-height:1.7;margin-top:1rem;max-width:280px;">
+          Xhizo Tech is powered by KataTech KE security thinking — technology built by people who understand exactly how it gets broken.
+        </p>
+      </div>
+      <div class="threat-counter">
+        <span class="threat-num">840M+</span>
+        <div class="threat-label">Cyber threats detected in Kenya — Q3 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pad">
+  <div class="section-tag">Transparent Pricing</div>
+  <div class="section-title">HONEST PRICES. <em>NO SURPRISES.</em></div>
+  <div class="pricing-grid">
+    <div class="pricing-card fade-in">
+      <div class="pricing-name">Starter Website</div>
+      <div class="pricing-amount">KSh 25K <span>once</span></div>
+      <div class="pricing-delivery">📅 5–7 working days</div>
+      <ul class="pricing-features">
+        <li>Mobile-first responsive design</li>
+        <li>SSL certificate included</li>
+        <li>WhatsApp click-to-chat button</li>
+        <li>Contact form</li>
+        <li>1 year hosting setup</li>
+        <li>Google Maps integration</li>
+      </ul>
+      <a href="javascript:void(0)" onclick="scrollTo('contact')" class="pricing-btn pricing-btn-outline">Get Started →</a>
+    </div>
+    <div class="pricing-card featured fade-in" style="transition-delay:0.1s">
+      <div class="featured-tag">Popular</div>
+      <div class="pricing-name">Business Website</div>
+      <div class="pricing-amount">KSh 50–80K <span>once</span></div>
+      <div class="pricing-delivery">📅 1–2 weeks delivery</div>
+      <ul class="pricing-features">
+        <li>Everything in Starter</li>
+        <li>Professional gallery/portfolio</li>
+        <li>M-Pesa payment integration</li>
+        <li>Professional business email</li>
+        <li>SEO setup for Google visibility</li>
+        <li>30-day post-launch support</li>
+      </ul>
+      <a href="javascript:void(0)" onclick="scrollTo('contact')" class="pricing-btn pricing-btn-filled">Get Started →</a>
+    </div>
+    <div class="pricing-card fade-in" style="transition-delay:0.2s">
+      <div class="pricing-name">E-Commerce Store</div>
+      <div class="pricing-amount">KSh 80K+ <span>once</span></div>
+      <div class="pricing-delivery">📅 2–3 weeks delivery</div>
+      <ul class="pricing-features">
+        <li>Full product catalogue</li>
+        <li>M-Pesa + Card + Airtel Money</li>
+        <li>Order management system</li>
+        <li>Admin dashboard</li>
+        <li>Customer accounts</li>
+        <li>Inventory tracking</li>
+      </ul>
+      <a href="javascript:void(0)" onclick="scrollTo('contact')" class="pricing-btn pricing-btn-outline">Get Started →</a>
+    </div>
+    <div class="pricing-card fade-in" style="transition-delay:0.3s">
+      <div class="pricing-name">Secure Package</div>
+      <div class="pricing-amount">KSh 70K+ <span>once</span></div>
+      <div class="pricing-delivery">📅 Full security stack</div>
+      <ul class="pricing-features">
+        <li>Website + Full security audit</li>
+        <li>SSL hardening</li>
+        <li>Monthly vulnerability scans</li>
+        <li>24-hour incident response</li>
+        <li>KataTech KE level protection</li>
+        <li>Firewall configuration</li>
+      </ul>
+      <a href="javascript:void(0)" onclick="scrollTo('contact')" class="pricing-btn pricing-btn-outline">Get Started →</a>
+    </div>
+  </div>
+  <div class="pricing-includes">
+    <h4>Every Package Includes</h4>
+    <ul class="includes-list">
+      <li>30-day post-launch support</li>
+      <li>You own your website 100%</li>
+      <li>No hidden fees — ever</li>
+      <li>Free quote within 24 hours</li>
+      <li>2-hour response guarantee</li>
+      <li>Mobile-first design</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="pad">
+  <div class="section-tag">Get In Touch</div>
+  <div class="section-title">LET'S BUILD <em>SOMETHING</em></div>
+  <div class="contact-layout">
+    <div class="contact-info fade-in">
+      <h3>Ready to grow your business online?</h3>
+      <p>Tell us about your project and we will send you a clear, honest quote within 24 hours. No pressure. No jargon.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Email</span>
+            <a href="mailto:hello@xhizotech.co.ke">hello@xhizotech.co.ke</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🌐</div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Website</span>
+            <a href="https://xhizotech.co.ke" target="_blank">xhizotech.co.ke</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <span class="contact-detail-label">Location</span>
+            <span style="color:var(--grey)">Mombasa, Kenya — Serving all of East Africa</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/254737989173" target="_blank" class="wa-btn">
+        <span>💬</span>
+        <span>WhatsApp Us Now</span>
+      </a>
+      <p style="font-size:0.72rem;color:var(--grey);margin-top:0.8rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;">+254 737 989 173 — We reply within 2 hours</p>
+    </div>
+    <div class="fade-in" style="transition-delay:0.15s">
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" class="form-input" placeholder="John Kamau" required name="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp *</label>
+            <input type="tel" class="form-input" placeholder="+254 7XX XXX XXX" required name="phone">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-input" placeholder="your@email.com" required name="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Business Name</label>
+          <input type="text" class="form-input" placeholder="Your Business Name" name="business">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Needed *</label>
+          <select class="form-select form-input" required name="service">
+            <option value="" disabled selected>Select a service...</option>
+            <option>Starter Website — KSh 25,000</option>
+            <option>Business Website — KSh 50,000–80,000</option>
+            <option>E-Commerce Store — from KSh 80,000</option>
+            <option>Business Management System — from KSh 80,000</option>
+            <option>Secure Website Package — from KSh 70,000</option>
+            <option>Not sure — advise me</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Us About Your Project</label>
+          <textarea class="form-textarea" placeholder="What does your business do? What do you need built? Any specific requirements?" name="message"></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          <span>Send Enquiry</span>
+          <span>→</span>
+        </button>
+        <div class="form-success" id="formSuccess">
+          ✓ Message sent! We'll get back to you within 2 hours during business hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">XHIZO<span>TECH</span> INDUSTRIES</div>
+      <div class="footer-tagline">
+        <span style="color:var(--orange)">CODE.</span>
+        <span>BUILD.</span>
+        <span style="color:var(--yellow)">DELIVER.</span>
+      </div>
+    </div>
+    <nav class="footer-nav">
+      <a href="javascript:void(0)" onclick="scrollTo('services')">Services</a>
+      <a href="javascript:void(0)" onclick="scrollTo('pricing')">Pricing</a>
+      <a href="javascript:void(0)" onclick="scrollTo('security')">Security</a>
+      <a href="javascript:void(0)" onclick="scrollTo('contact')">Contact</a>
+      <a href="mailto:hello@xhizotech.co.ke">Email Us</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Xhizo Tech Industries. All rights reserved.</div>
+    <div class="footer-location">📍 Mombasa, Kenya &nbsp;·&nbsp; xhizotech.co.ke &nbsp;·&nbsp; hello@xhizotech.co.ke</div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll function (works inside iframes too)
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = document.querySelector('nav').offsetHeight + 8;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - navH;
+    window.scrollTo({ top, behavior: 'smooth' });
+    // Close mobile menu if open
+    const links = document.querySelector('.nav-links');
+    if (links && links.style.display === 'flex' && links.style.flexDirection === 'column') {
+      links.style.display = 'none';
+    }
+  }
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button, .service-card, .pricing-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '56px'; ring.style.height = '56px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Fade in on scroll
+  const faders = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  faders.forEach(f => obs.observe(f));
+
+  // Contact form → mailto
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fd = new FormData(this);
+    const name = fd.get('name') || '';
+    const phone = fd.get('phone') || '';
+    const email = fd.get('email') || '';
+    const business = fd.get('business') || '';
+    const service = fd.get('service') || '';
+    const message = fd.get('message') || '';
+    const body = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nBusiness: ${business}\nService: ${service}\n\nMessage:\n${message}`;
+    const subject = `Website Enquiry — ${name}${business ? ' / ' + business : ''}`;
+    window.location.href = `mailto:hello.xhizotech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 6000);
+  });
+
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    if (links) {
+      const show = links.style.display === 'flex' && links.style.flexDirection === 'column';
+      if (show) {
+        links.style.display = 'none';
+        if (cta) cta.style.display = 'none';
+      } else {
+        links.style.display = 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '65px';
+        links.style.left = '0'; links.style.right = '0';
+        links.style.background = 'rgba(7,22,48,0.98)';
+        links.style.padding = '1.5rem 5vw';
+        links.style.gap = '1.2rem';
+        links.style.zIndex = '200';
+        if (cta) { cta.style.display = 'inline-flex'; cta.style.margin = '0 5vw 1.5rem'; }
+      }
+    }
+  }
+</script>
+</body>
+</html>
